@@ -10,7 +10,7 @@ Resources that can have descriptions about them in RDF are **SubjectNodes**. The
 ## Properties
 
 To find a list of all properties of a subject, use the getProperties method:
-
+```
     // getTheGraph() will be defined somewhere to create or load a graph
     Graph graph = getTheGraph();
 
@@ -24,10 +24,11 @@ To find a list of all properties of a subject, use the getProperties method:
     for (PropertyValue propVal: propertyValues) {
       System.out.println(propVal.getProperty() + " = " + propVal.getValue());
     }
-
+```
 Note that `graph.getProperties()` could have taken the string form of the URI instead.
 
 There is no need to go through all of the properties on a subject. If you just require the values associated with a single property you can get it directly with getValue:
+```
     Uri foafKnows = new Uri(org.mulgara.rdf.vocabulary.FOAF.KNOWS);
     List<ObjectNode> values = graph.getValues(fred, foafKnows);
 
@@ -35,16 +36,17 @@ There is no need to go through all of the properties on a subject. If you just r
     for (ObjectNode v: values) {
       System.out.println("  knows: " + v);
     }
-
+```
 There is also a convenience method for getting just a single value:
+```
     Uri rdfType = org.mulgara.rdf.vocabulary.RDFResources.TYPE;
     ObjectNode type = graph.getValue(fred, type);
 
     System.out.println(fred.toString() + " is a: " + type);
-
+```
 ## Lists
 To find all of the elements in an RDF list, there is no need to process the list manually. Instead, use the `getRdfList` method:
-
+```
     // assume that ex:hasChildren refers to a list of children, in order
     Uri exHasChildren = Uri.create("http://example.org/hasChildren");
     List<ObjectNode> kids = graph.getRdfList(fred, exHasChildren);
@@ -53,11 +55,11 @@ To find all of the elements in an RDF list, there is no need to process the list
     for (ObjectNode child: kids) {
       System.out.println(child);
     }
-
+```
 ## Finding Subjects
 
 All of the operations so far have presumed that you can create the subject you need to work with. However, there are occasions where the subject is unknown ahead of time. This is particularly the case if the subject is a blank node, as it is not possible to create the required blank node programmatically. In this case, you can search for the subject by a given property and value:
-
+```
     Uri foafFirstName = Uri.create(org.mulgara.rdf.vocabulary.FOAF.FIRST_NAME);
     List<SubjectNode> freds = graph.getSubjects(foafFirstName, "Fred");
 
@@ -65,18 +67,19 @@ All of the operations so far have presumed that you can create the subject you n
     for (SubjectNode fred: freds) {
       System.out.println(fred);
     }
-
+```
 ## Triples
 
 It may be that you want to see the triples in the graph. In this case, you can use the getTriples method. Some implementations of graph may not want to support this, particularly for large graphs, as it returns a list rather than an iterator:
-
+```
     List<Triple> triples = graph.getTriples();
     // write some simple NTriples
     for (Triple t: triples) {
       System.out.println(String.format("%s %s %s .", t.getSubject(), t.getPredicate(), t.getObject());
     }
-
+```
 If you just need to know the number of triples in the graph, there is no need to instantiate a list of triples:
-
+```
     System.out.println("Graph has " + graph.size() + " triples");
     System.out.println("Graph " + (graph.isEmpty() ? "is" : "is not") + " empty");
+```
