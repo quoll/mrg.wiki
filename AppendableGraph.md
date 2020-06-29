@@ -15,7 +15,7 @@ Both methods return **true** if the triple was already in the graph, or **false*
 ## Example
 
 The graph parsing code uses a parser to create events which then trigger the insertion of a triple. For instance, the N3 parser generates events that call a method called `triple`. This is implemented using the `AppendableGraph.insert` method:
-
+```java
     public void triple(int line, int col, Triple triple) {
       try {
         graph.insert(triple);
@@ -24,3 +24,4 @@ The graph parsing code uses a parser to create events which then trigger the ins
         error("Bad triple at line: " + line + ", column: " + col + ": " + triple);
       }
     }
+```
