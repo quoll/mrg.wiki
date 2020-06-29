@@ -16,7 +16,7 @@ The current implementations of Graph are:
  * **PackedGraphImpl**:  a simple implementation using tree maps. This uses much less memory than `GraphImpl`, but operations are logarithmic time, _at best_. Some queries are executed in linear time.
  * **PackedIndexedGraph**:  similar to `IndexedGrap`, but using tree maps. The result is a much smaller memory footprint than `IndexedGraph` with _all_ queries executing in logarithmic time (as opposed to `PackedGraphImpl` where some queries are in linear time).
 
-= Loading =
+## Loading
 
 Graphs are loaded using a one of the parsers. For the moment, parsers will always return an instance of !GraphImpl containing the parsed data.
 
@@ -25,7 +25,7 @@ At this stage, the Graph API only supports [Turtle](http://www.w3.org/TR/turtle/
 * `org.mulgara.rdf.parser.XMLGraphParser`
 
 To parse a graph in one of these formats, just create an instance of one of these files, providing either a string or a Java !InputStream. For instance, to load Turtle text:
-
+```
     import org.mulgara.mrg.Graph;
     import org.mulgara.mrg.parser.*;
     static import org.mulgara.mrg.vocab.FOAF;
@@ -45,7 +45,7 @@ To parse a graph in one of these formats, just create an instance of one of thes
     Node bob = graph.getSubjects(FOAF.NAME, "Bob").get(0);
     Node shoeSize = graph.getValue(bob, "http://biometrics.example/ns#shoeSize");
     System.out.println("Bob's shoe size is: " + shoeSize);
-
+```
 
 To load RDF/XML from a stream:
 
