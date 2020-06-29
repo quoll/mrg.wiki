@@ -1,5 +1,5 @@
 If using [Maven](http://maven.apache.org/) then include the following in your `pom.xml` file:
-
+```
     <dependencies>
       ...
       <dependency>
@@ -9,7 +9,7 @@ If using [Maven](http://maven.apache.org/) then include the following in your `p
       </dependency>
        ...
     </dependencies>
-
+```
 
 At the time of writing, the latest version was 0.7. If there is a more recent release, then update this number.
 
