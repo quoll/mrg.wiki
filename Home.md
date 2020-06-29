@@ -30,7 +30,7 @@ While graphs can be created from scratch using the AppendableGraph and WritableG
 
 ## Structured Updates
 
-The Graph API was included with this project to make accessing graph data much easier. Because of this, !WritableGraph has a triples-only mechanism for updating data. This interface will be extended to make updates more natural for a Java programmer. For instance, instances of a java.util.List will be added as an RDF list, and literal data will be automatically encapsulated.
+The Graph API was included with this project to make accessing graph data much easier. Because of this, !WritableGraph has a triples-only mechanism for updating data. This interface will be extended to make updates more natural for a Java programmer. For instance, instances of a `java.util.List` will be added as an RDF list, and literal data will be automatically encapsulated.
 
 ## Name of the Project
 
